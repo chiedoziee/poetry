@@ -14,7 +14,7 @@
 
 # The Poem Lives in the Cut.
 
-Mastery of poetry is in the editing. Beginners add, Masters subtract. Here’s an example
+Mastery of poetry is in the editing. Beginners add, masters subtract. Here’s an example:
 
 > I'm so tired from working all week that even when I finally get time off, I don't have the energy to do anything fun.
 > — Unedited
@@ -22,7 +22,7 @@ Mastery of poetry is in the editing. Beginners add, Masters subtract. Here’s a
 > I spend my weekends mourning the person I am on weekdays
 > — Edited
 
-## When speaking, maybe don’t over edit.
+## When speaking, maybe don’t over-edit.
 
 When writing a poem, it’s useful to know how it’ll be applied. If reading, you can edit and restructure.
 
@@ -38,16 +38,16 @@ When writing a poem, it’s useful to know how it’ll be applied. If reading, y
 
 ### Fun fact
 
-# Between 1912 to 1948, poetry was an Olympic sport.
+# Between 1912 and 1948, poetry was an Olympic sport.
 
-It was quietly dropped because judges struggled to rank subjective art objectively, and nearly all competing artists were professionals: which violated the strict amateur-only rules of the Olympics at the time
+It was quietly dropped because judges struggled to rank subjective art objectively, and nearly all competing artists were professionals, which violated the strict amateur-only rules of the Olympics at the time.
 
 ---
 
 <!-- scene: birds -->
 <!-- cards: text -->
 
-# Why does Poetry matter?
+# Why does poetry matter?
 
 Everyday language is great for buying groceries or sending emails, but it completely breaks down when you try to describe grief, awe, heartbreak, or the feeling of being alive. Poetry steps in where normal words fail, turning vague internal chaos into something you can actually point to and say,
 
@@ -64,13 +64,13 @@ Everyday language is great for buying groceries or sending emails, but it comple
 A few you may already know
 
 - **Haiku:** 5-7-5 (syllables)
-- **Limerick:** 5 lines - AABBA rhyme structure
-- **Ballads, Ghazal, Sonnet:** Writing styles for songs and nursery rhymes.
+- **Limerick:** 5 lines, AABBA rhyme structure
+- **Ballad, Ghazal, Sonnet:** Writing styles for songs and nursery rhymes.
 - **Ode:** A lyrical poem that addresses and praises a person, object, or idea.
-- **Triolet.** An 8-line poem with an ABaAabAB rhyme scheme, where the capital letters indicate full lines that repeat word-for-word.
-- **Pantoum.** A poem of linked quatrains where the second and fourth lines of each stanza become the first and third lines of the next.
-- **Concrete (Shape) poetry.** The visual layout of the words on the page carries as much meaning as the words themselves, forming a recognizable picture or object
-- **Free verse** - doesn’t have a consistent rhyme theme.
+- **Triolet:** An 8-line poem with an ABaAabAB rhyme scheme, where the capital letters indicate full lines that repeat word-for-word.
+- **Pantoum:** A poem of linked quatrains where the second and fourth lines of each stanza become the first and third lines of the next.
+- **Concrete, Calligrams and Visual poetry:** A category of experimental writing where how the text looks and sits on the page carries just as much meaning as the words themselves.
+- **Free verse:** doesn’t have a consistent rhyme scheme.
 
 ---
 
@@ -85,7 +85,7 @@ A few you may already know
 ![The Golden Shovel by Terrance Hayes, after Gwendolyn Brooks, with the borrowed end words underlined](images/golden-shovel.png)
 
 - **Acrostic:** Each letter of a word or phrase makes the first letter of every line.
-- **Blackout / Erasure:** take a page off a book and black out words to leave a poem.
+- **Blackout / Erasure:** Take a page from a book and black out words to leave a poem.
 - **Golden Shovel:** You take a line from a favorite poem and use each word as the final word of your own lines.
 
 ---
@@ -96,8 +96,8 @@ A few you may already know
 
 ## Or use literary styles
 
-- **Personification:** you give human traits, emotions, or actions to inanimate objects, animals, or abstract ideas.
-- **The Russian Doll:** A technique where you place stories, perspectives, or layers of meaning inside one another
+- **Personification:** You give human traits, emotions, or actions to inanimate objects, animals, or abstract ideas.
+- **The Russian Doll:** A technique where you place stories, perspectives, or layers of meaning inside one another.
 
 > The cracked radiator hissed and coughed through the night, stubbornly refusing to die before spring.
 
@@ -112,4 +112,4 @@ A few you may already know
 <!-- layout: center -->
 <!-- scene: lineage -->
 
-# Tree
+# Chain poems
