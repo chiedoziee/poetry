@@ -87,27 +87,23 @@ A few you may already know
 
 ---
 
-<!-- layout: flow -->
+<!-- scene: night -->
+<!-- cards: text -->
 
-### Writing poems when you don’t feel like it
+# Writing poems when you don’t feel like it
 
-# Or use literary styles
+## Or use literary styles
 
-## Personification
-
-you give human traits, emotions, or actions to inanimate objects, animals, or abstract ideas.
+- **Personification:** you give human traits, emotions, or actions to inanimate objects, animals, or abstract ideas.
+- **The Russian Doll:** A technique where you place stories, perspectives, or layers of meaning inside one another
 
 > The cracked radiator hissed and coughed through the night, stubbornly refusing to die before spring.
 
-## The Russian Doll
-
-A technique where you place stories, perspectives, or layers of meaning inside one another
-
-*Inside the heavy coat of winter, I wear the memory of autumn,*
-*Inside the memory of autumn, a single fallen leaf,*
-*Inside the fallen leaf, the map of a summer tree,*
-*Inside the summer tree, a quiet drop of rain,*
-*Inside the drop of rain, the whole sky waiting.*
+> Inside the heavy coat of winter, I wear the memory of autumn,
+> Inside the memory of autumn, a single fallen leaf,
+> Inside the fallen leaf, the map of a summer tree,
+> Inside the summer tree, a quiet drop of rain,
+> Inside the drop of rain, the whole sky waiting.
 
 ---
 
