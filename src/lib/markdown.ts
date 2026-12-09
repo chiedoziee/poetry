@@ -17,7 +17,8 @@ export type FlowBlock =
 export type Slide = {
   index: number;
   title: string;
-  layout: "standard" | "flow" | "center";
+  /** `pairs` puts each list item in its own column, with the image or quote card of the same position beneath it. */
+  layout: "standard" | "flow" | "center" | "pairs";
   /** Drawn scene name from `<!-- scene: … -->`, e.g. "lake" or "none". */
   scene?: string;
   /** Markdown images in the slide, in order. */
@@ -198,11 +199,12 @@ export function parseSlide(src: string, index: number): Slide {
 
   for (const m of src.matchAll(DIRECTIVE)) {
     const [, key, value] = m;
-    if (key === "layout" && (value === "flow" || value === "center")) slide.layout = value;
+    if (key === "layout" && (value === "flow" || value === "center" || value === "pairs")) slide.layout = value;
     if (key === "scene") slide.scene = value;
     if (key === "cards" && (value === "text" || value === "row")) slide.cards = value;
   }
   const flow = slide.layout === "flow";
+  const pairs = slide.layout === "pairs";
 
   for (const t of tokens) {
     if (t.type === "space" || t.type === "hr" || t.type === "html") continue;
@@ -223,8 +225,12 @@ export function parseSlide(src: string, index: number): Slide {
     }
     if (t.type === "blockquote") {
       if (flow) slide.flow.push({ kind: "quote", ...toQuote(t as Tokens.Blockquote) });
-      else if (slide.quotes.length < 2) slide.quotes.push(toQuote(t as Tokens.Blockquote));
+      else if (pairs || slide.quotes.length < 2) slide.quotes.push(toQuote(t as Tokens.Blockquote));
       else slide.body.push({ kind: "quote", runs: blockRuns(t) });
+      continue;
+    }
+    if (pairs && t.type === "list") {
+      for (const it of (t as Tokens.List).items) slide.body.push({ kind: "list", runs: joinRuns(it.tokens.map(blockRuns), " ") });
       continue;
     }
     const runs = blockRuns(t);

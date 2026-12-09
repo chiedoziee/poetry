@@ -74,12 +74,15 @@ A few you may already know
 
 ---
 
+<!-- layout: pairs -->
+
 # Writing poems when you don’t feel like it
 
 ## Use a form of poetry
 
-![A blackout poem made from a page of Wuthering Heights](images/erasure.png)
 ![An acrostic poem whose bold letters spell WEEKEND](images/acrostic.png)
+![A blackout poem made from a page of Wuthering Heights](images/erasure.png)
+![The Golden Shovel by Terrance Hayes, after Gwendolyn Brooks, with the borrowed end words underlined](images/golden-shovel.png)
 
 - **Acrostic:** Each letter of a word or phrase makes the first letter of every line.
 - **Blackout / Erasure:** take a page off a book and black out words to leave a poem.
@@ -87,8 +90,7 @@ A few you may already know
 
 ---
 
-<!-- scene: night -->
-<!-- cards: text -->
+<!-- layout: pairs -->
 
 # Writing poems when you don’t feel like it
 

@@ -1,4 +1,4 @@
-# Poetry 101 by Chiedozie
+# Poetry, by Chiedozie
 
 An animated, Markdown-driven poetry presentation. Each slide is written in plain Markdown; the app turns it into a slide that "writes itself" in ink, beside a hand-drawn nature scene or your own images.
 
@@ -80,6 +80,7 @@ A normal paragraph becomes body text.
 | --- | --- |
 | `<!-- scene: room \| lake \| night \| birds \| pasture \| lineage \| none -->` | Which drawing appears on the left (`none` = no picture) |
 | `<!-- layout: center -->` | Everything centred, picture under the title (used for "Tree") |
+| `<!-- layout: pairs -->` | Each list item gets its own column, with the image or quote card in the same position beneath it (slides 6 and 7) |
 | `<!-- layout: flow -->` | Two text columns, no picture; each `##` starts a new column section |
 | `<!-- cards: text -->` | Quote cards go under the text, stacked |
 | `<!-- cards: row -->` | Quote cards go under the text, side by side and slightly tilted (slide 1) |
@@ -95,7 +96,7 @@ A normal paragraph becomes body text.
 | File | Role |
 | --- | --- |
 | `src/presentation.md` | **The talk itself.** The default slides the site shows. This is the file you edit most. |
-| `public/images/*.png` | Images referenced from slides (the acrostic and the blackout poem). Copied into the site unchanged. |
+| `public/images/*.png` | Images referenced from slides (the acrostic, the blackout poem and The Golden Shovel). Copied into the site unchanged. |
 | `Poetry.md` | Your original writing. Kept for reference only; not used by the site. |
 
 ### Setup and configuration
@@ -127,7 +128,7 @@ A normal paragraph becomes body text.
 | `Scenes.tsx` | Hand-drawn SVG nature scenes: lake (day and night), tree with birds, pasture with sheep and barn, and the animated "tree → house → book / fruit → seed" lineage. |
 | `Botanical.tsx` | The room scene: window, monstera plant, cacti, cat and dog, with a sun that moves as the slide reveals. |
 | `LivingCanvas.tsx` | The full-screen background of slowly morphing mint, peach and grey shapes. |
-| `TopBar.tsx` | The top bar: "Poetry 101 by Chiedozie", slide links, Search, Present and Upload. |
+| `TopBar.tsx` | The top bar: "Poetry, by Chiedozie", slide links, Search, Present and Upload. |
 | `Hud.tsx` | The bottom control pill: previous/next, slide counter, speed switch, `.md` drawer button and reveal progress line. |
 | `Drawer.tsx` | The live editor (⌘/Ctrl+E): edit the Markdown and watch slides change; open/watch, upload, download, reset; cheat sheet of the rules above. |
 | `CommandPalette.tsx` | The ⌘/Ctrl+K search box for jumping to slides and running actions. |

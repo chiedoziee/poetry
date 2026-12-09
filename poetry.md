@@ -23,7 +23,7 @@ Ballads, Ghazal, Sonnet: Writing styles for songs and nursery rhymes.
 Ode: A lyrical poem that addresses and praises a person, object, or idea.
 Triolet. An 8-line poem with an ABaAabAB rhyme scheme, where the capital letters indicate full lines that repeat word-for-word.
 Pantoum. A poem of linked quatrains where the second and fourth lines of each stanza become the first and third lines of the next.
-Concrete (Shape) poetry. The visual layout of the words on the page carries as much meaning as the words themselves, forming a recognizable picture or object
+Concrete, Calligrams and Visual poetry: A category of experimental writing where how the text looks and sits on the page carries just as much meaning as the words themselves.
 Free verse - doesn’t have a consistent rhyme theme.
 
 Writing poems when you don’t feel like it: Use a form of poetry 

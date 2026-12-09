@@ -24,7 +24,7 @@ export function TopBar({ slides, index, onJump, onSearch, onPresent, onLoad }: P
         <a href="#/1" onClick={(e) => (e.preventDefault(), onJump(0))} className="flex shrink-0 items-center gap-2 text-ink">
           <Feather className="h-6 w-6" />
           <span className="hidden font-display text-[1.25rem] font-bold tracking-tight min-[380px]:inline">
-            Poetry 101<span className="hidden sm:inline"> by Chiedozie</span>
+            Poetry<span className="hidden sm:inline">, by Chiedozie</span>
           </span>
         </a>
 

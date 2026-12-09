@@ -78,12 +78,27 @@ export function Stage(props: Props) {
   const progress = total > 1 ? slide.index / (total - 1) : 0;
 
   if (slide.layout === "flow") return <FlowStage {...props} T={T} started={started} />;
+  if (slide.layout === "pairs") return <PairsStage {...props} T={T} started={started} />;
   const visual = pickVisual(slide, progress);
   if (slide.layout === "center") return <CenterStage {...props} T={T} started={started} visual={visual} />;
   return <StandardStage {...props} T={T} started={started} visual={visual} />;
 }
 
-function Header({ slide, layout, T, wide = false, center = false }: { slide: Slide; layout: Layout; T: Render; wide?: boolean; center?: boolean }) {
+function Header({
+  slide,
+  layout,
+  T,
+  wide = false,
+  center = false,
+  compact = false,
+}: {
+  slide: Slide;
+  layout: Layout;
+  T: Render;
+  wide?: boolean;
+  center?: boolean;
+  compact?: boolean;
+}) {
   return (
     <AnimatePresence mode="wait">
       <motion.div key={slide.index} initial="hidden" animate="show" exit="exit" className={center ? "text-center" : ""}>
@@ -102,7 +117,7 @@ function Header({ slide, layout, T, wide = false, center = false }: { slide: Sli
           <motion.h1
             variants={rise}
             custom={1}
-            className={`font-display text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[1.05] font-bold tracking-[-0.01em] text-balance text-slate ${wide ? "max-w-[18ch]" : ""} ${center ? "mx-auto" : ""}`}
+            className={`font-display ${compact ? "text-[clamp(2.4rem,4.4vw,4rem)]" : "text-[clamp(2.75rem,5.6vw,5.25rem)]"} leading-[1.05] font-bold tracking-[-0.01em] text-balance text-slate ${wide ? "max-w-[18ch]" : ""} ${center ? "mx-auto" : ""}`}
           >
             {T("h1")}
           </motion.h1>
@@ -111,7 +126,7 @@ function Header({ slide, layout, T, wide = false, center = false }: { slide: Sli
           <motion.h2
             variants={rise}
             custom={2}
-            className={`mt-5 max-w-[34ch] font-display text-[clamp(1.6rem,2.7vw,2.75rem)] leading-[1.12] font-bold text-balance text-ink/80 italic ${center ? "mx-auto" : ""}`}
+            className={`${compact ? "mt-2 text-[clamp(1.4rem,2.2vw,2.2rem)]" : "mt-5 text-[clamp(1.6rem,2.7vw,2.75rem)]"} max-w-[34ch] font-display leading-[1.12] font-bold text-balance text-ink/80 italic ${center ? "mx-auto" : ""}`}
           >
             {T("h2")}
           </motion.h2>
@@ -359,12 +374,12 @@ function FlowStage({ slide, layout, T, started, mx, my }: Props & { T: Render; s
           initial="hidden"
           animate="show"
           exit="exit"
-          className={`mt-10 grid grid-cols-1 gap-x-16 gap-y-14 lg:mt-12 ${visible.length > 1 ? "lg:grid-cols-2" : "max-w-3xl"}`}
+          className={`mt-8 grid grid-cols-1 gap-x-16 gap-y-14 lg:mt-8 ${visible.length > 1 ? "lg:grid-cols-2" : "max-w-3xl"}`}
         >
           {visible.map((section, si) => {
             let quoteCount = 0;
             return (
-            <motion.div key={si} variants={rise} custom={3 + si} className={si % 2 === 1 ? "lg:mt-20" : ""}>
+            <motion.div key={si} variants={rise} custom={3 + si} className={si % 2 === 1 ? "lg:-mt-24" : ""}>
               {section.blocks.map(({ block, n }) => {
                 if (block.kind === "section")
                   return (
@@ -403,6 +418,65 @@ function FlowStage({ slide, layout, T, started, mx, my }: Props & { T: Render; s
         </motion.div>
       </AnimatePresence>
     </main>
+  );
+}
+
+/** Each list item in its own column, coupled with the image or quote card in the same position. */
+function PairsStage({ slide, layout, T, started, mx, my }: Props & { T: Render; started: (id: string) => boolean }) {
+  const textX = useTransform(mx, (v) => v * -4);
+  const n = slide.body.length;
+  const cols = n >= 3 ? "lg:grid-cols-3" : n === 2 ? "lg:grid-cols-2" : "";
+  return (
+    <main className="relative z-10 mx-auto max-w-[1440px] px-5 pt-24 pb-32 sm:px-8 lg:px-10">
+      <motion.section style={{ x: textX }}>
+        <Header slide={slide} layout={layout} T={T} compact />
+      </motion.section>
+      <AnimatePresence mode="wait">
+        <motion.div key={slide.index} initial="hidden" animate="show" exit="exit" className={`mt-8 grid grid-cols-1 items-start gap-x-12 gap-y-12 ${cols}`}>
+          {slide.body.map((_, i) => {
+            const img = slide.images[i];
+            const q = slide.quotes[i];
+            const tilt = i % 2 ? 1.4 : -1.4;
+            return (
+              <motion.div key={i} variants={rise} custom={3 + i} className="flex flex-col">
+                <div className="relative border-l border-ink/25 pl-6">
+                  <span className="absolute top-2 -left-[5px] h-[9px] w-[9px] rounded-full border border-ink bg-ochre" aria-hidden />
+                  <p className={VERSE}>{T(`body-${i}`)}</p>
+                </div>
+                {img && <PairImage img={img} tilt={tilt} mx={mx} my={my} />}
+                {q && (
+                  <QuoteCard
+                    T={T}
+                    quoteId={`quote-${i}`}
+                    citeId={q.cite ? `cite-${i}` : undefined}
+                    citeStarted={started(`cite-${i}`)}
+                    tone={i % 2 ? "bg-mist" : "bg-mint"}
+                    tilt={tilt}
+                    depth={i % 2 ? 26 : 16}
+                    className="mt-6 sm:ml-6"
+                    mx={mx}
+                    my={my}
+                  />
+                )}
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+    </main>
+  );
+}
+
+function PairImage({ img, tilt, mx, my }: { img: Img; tilt: number; mx: MotionValue<number>; my: MotionValue<number> }) {
+  const x = useTransform(mx, (v) => v * -12);
+  const y = useTransform(my, (v) => v * -8);
+  return (
+    <motion.figure style={{ x, y, rotate: tilt }} className="relative mt-6 self-center sm:ml-6 sm:self-start">
+      <div className="absolute inset-0 translate-x-3 translate-y-3 border border-ink bg-mint" aria-hidden />
+      <div className="relative border border-ink bg-paper p-2">
+        <img src={img.src} alt={img.alt} className="block h-auto max-h-[max(220px,calc(100vh-30rem))] w-auto max-w-full" draggable={false} />
+      </div>
+    </motion.figure>
   );
 }
 

@@ -43,7 +43,7 @@ export default function App() {
   }, [speed]);
   useEffect(() => {
     history.replaceState(null, "", `#/${index + 1}`);
-    document.title = `${slide.title} — Poetry 101 by Chiedozie`;
+    document.title = `${slide.title} — Poetry, by Chiedozie`;
   }, [index, slide.title]);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });

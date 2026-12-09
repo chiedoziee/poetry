@@ -26,7 +26,20 @@ function charCost(ch: string, next: string | undefined) {
 }
 
 export function layoutSlide(slide: Slide): Layout {
-  const entries: [string, Run[] | undefined][] = [
+  const quote = (n: number): [string, Run[] | undefined][] => [
+    [`quote-${n}`, slide.quotes[n]?.runs],
+    [`cite-${n}`, slide.quotes[n]?.cite],
+  ];
+  if (slide.layout === "pairs") {
+    const entries: [string, Run[] | undefined][] = [
+      ["kicker", slide.kicker],
+      ["h1", slide.h1],
+      ["h2", slide.h2],
+      ...slide.body.flatMap((b, n) => [[`body-${n}`, b.runs] as [string, Run[]], ...quote(n)]),
+    ];
+    return build(entries);
+  }
+  return build([
     ["kicker", slide.kicker],
     ["h1", slide.h1],
     ["h2", slide.h2],
@@ -35,11 +48,11 @@ export function layoutSlide(slide: Slide): Layout {
       [`flow-${n}`, b.runs] as [string, Run[]],
       [`flowcite-${n}`, b.kind === "quote" ? b.cite : undefined] as [string, Run[] | undefined],
     ]),
-    ...slide.quotes.flatMap((q, n) => [
-      [`quote-${n}`, q.runs] as [string, Run[]],
-      [`cite-${n}`, q.cite] as [string, Run[] | undefined],
-    ]),
-  ];
+    ...slide.quotes.flatMap((_, n) => quote(n)),
+  ]);
+}
+
+function build(entries: [string, Run[] | undefined][]): Layout {
   const tracks: Record<string, Track> = {};
   const order: string[] = [];
   const costs: number[] = [];
