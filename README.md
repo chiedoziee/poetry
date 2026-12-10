@@ -43,7 +43,7 @@ Edit `src/presentation.md` and the browser updates as you save.
 7. **Write the reveal engine** (`src/lib/reveal.ts`, `src/components/RevealText.tsx`).
 8. **Build the layout and scenes** (`Stage.tsx`, `Scenes.tsx`, `Botanical.tsx`, `LivingCanvas.tsx`).
 9. **Add the controls** (`TopBar.tsx`, `Hud.tsx`, `Drawer.tsx`, `CommandPalette.tsx`) and wire everything together in `App.tsx`.
-10. **Publish:** see section 5.
+10. **Publish:** see section 6.
 
 ---
 
@@ -144,7 +144,62 @@ A normal paragraph becomes body text.
 
 ---
 
-## 5. Publishing and updating the link
+## 5. Where to change things
+
+| Area | Files | Language |
+| --- | --- | --- |
+| Animation | `src/index.css`, `src/lib/reveal.ts`, `src/components/RevealText.tsx`, `src/components/Stage.tsx`, `src/components/LivingCanvas.tsx`, `src/components/Scenes.tsx`, `src/components/Botanical.tsx` | CSS, TypeScript, TSX with Framer Motion, SVG |
+| Colour scheme | `src/index.css` | CSS (Tailwind `@theme` tokens) |
+| Fonts and letter size | `index.html`, `src/index.css`, the components (mainly `Stage.tsx`) | HTML, CSS, Tailwind classes in TSX |
+| Page layout | `src/components/Stage.tsx`, `src/lib/markdown.ts`, `src/presentation.md`, `src/App.tsx`, `TopBar.tsx`, `Hud.tsx` | TSX with Tailwind classes, TypeScript, Markdown |
+| Publishing as a website | `vite.config.ts`, `package.json`, `scripts/deploy.sh`, `index.html` | TypeScript, JSON, shell script, HTML |
+
+### Animation
+
+Animation comes from three places:
+
+- **CSS keyframes** in `src/index.css` drive the "wet ink" fade-in, the blinking quill and the looping scene motion (swaying leaves, flying birds, twinkling stars).
+- **The reveal timing** is in `src/lib/reveal.ts`. It sets the Poetic, Fast and Instant speeds and the pauses at punctuation. `RevealText.tsx` draws the letters as they appear.
+- **Framer Motion** handles movement inside the components:
+  - slide entrances and exits, card tilts and the mouse parallax in `Stage.tsx`;
+  - the morphing background shapes in `LivingCanvas.tsx`;
+  - the growing tree branches in `Scenes.tsx`.
+
+### Colour scheme
+
+The palette lives in the `@theme` block of `src/index.css`. It defines mint, peach, cream, mist, slate, ink, ochre and paper as tokens, and components use them through class names like `bg-mint` or `text-slate`. To change a colour everywhere, edit its hex value there. Some colours are also written directly as hex codes in the SVG drawings in `Scenes.tsx` and `Botanical.tsx`, and in a few card shadows in `Stage.tsx`.
+
+### Fonts and letter size
+
+- `index.html` loads Playfair Display, Newsreader and DM Sans from Google Fonts.
+- `src/index.css` maps them to `font-display` (titles), `font-verse` (body and poems) and `font-ui` (buttons and labels).
+- Sizes are set where the text is drawn, mostly in `Stage.tsx`:
+  - the `VERSE` constant sets body text size;
+  - the `Header` component sets title and subtitle sizes;
+  - `QuoteCard` sets card text size.
+
+  Sizes use `clamp(...)`, so they scale with screen width.
+
+### Page layout
+
+- `Stage.tsx` contains the slide layouts: standard (picture left, text right), centred, flow (two text columns) and pairs (slides 6 and 7).
+- `markdown.ts` decides which layout each slide gets, based on the `<!-- layout: … -->` comments in `src/presentation.md`.
+- `App.tsx` arranges the overall screen, `TopBar.tsx` is the top bar, and `Hud.tsx` is the bottom control pill.
+
+### Publishing as a website
+
+- `vite.config.ts` sets `base: "./"`, which makes the site work under the `/poetry/` sub-folder on GitHub Pages.
+- In `package.json`, the `deploy` script builds the site into `dist/` and then runs `scripts/deploy.sh`.
+- `scripts/deploy.sh` pushes `dist/` to the `gh-pages` branch, which GitHub Pages serves at the public link.
+- `index.html` is the single page the build starts from. It sets the browser-tab title.
+
+### Languages overall
+
+The app is written in TypeScript, with TSX files for React components. Styling is CSS plus Tailwind class names. The drawings are inline SVG, the content is Markdown, the settings are JSON, and the deploy script is shell (`sh`).
+
+---
+
+## 6. Publishing and updating the link
 
 The site is hosted on GitHub Pages from the `gh-pages` branch of [chiedoziee/poetry](https://github.com/chiedoziee/poetry).
 
@@ -167,7 +222,7 @@ Then, in the repo on GitHub, go to **Settings → Pages** and choose the `gh-pag
 
 ---
 
-## 6. Presenting
+## 7. Presenting
 
 | Key | Action |
 | --- | --- |
